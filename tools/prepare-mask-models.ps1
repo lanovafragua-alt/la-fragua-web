@@ -14,6 +14,7 @@ $sources = [ordered]@{
     'calavera'      = 'skull mask 3d model_Clone1.glb'
     'halloween'     = 'Mascara Halloween.glb'
     'oni'           = 'Mascara ONI.glb'
+    'guerrera'      = 'warrior mask 3d model.glb'
 }
 
 if (!$Slugs) { $Slugs = $sources.Keys }
