@@ -1,4 +1,7 @@
-param([string]$SourceDirectory = (Join-Path $HOME 'Downloads'))
+param(
+    [string]$SourceDirectory = (Join-Path $HOME 'Downloads'),
+    [string[]]$Slugs
+)
 
 $ErrorActionPreference = 'Stop'
 $destination = Join-Path $PSScriptRoot '../public/models/mascaras'
@@ -9,9 +12,13 @@ $sources = [ordered]@{
     'samurai'       = 'samurai mask 3d model.glb'
     'casco-sci-fi'  = 'sci-fi helmet 3d model.glb'
     'calavera'      = 'skull mask 3d model_Clone1.glb'
+    'halloween'     = 'Mascara Halloween.glb'
+    'oni'           = 'Mascara ONI.glb'
 }
 
-foreach ($slug in $sources.Keys) {
+if (!$Slugs) { $Slugs = $sources.Keys }
+foreach ($slug in $Slugs) {
+    if (!$sources.Contains($slug)) { throw "Unknown mask: $slug" }
     $inputPath = Join-Path $SourceDirectory $sources[$slug]
     $outputPath = Join-Path $destination "$slug.glb"
     & npx.cmd --yes '@gltf-transform/cli@4.5.0' optimize $inputPath $outputPath `

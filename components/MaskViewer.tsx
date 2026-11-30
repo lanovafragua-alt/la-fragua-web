@@ -123,6 +123,8 @@ export function MaskViewer({ name, slug, angle }: ViewerProps) {
         fitDistance = radius / Math.sin(Math.min(vertical, horizontal)) * 1.06;
         controls.minDistance = radius * 1.25;
         controls.maxDistance = fitDistance * 1.8;
+        camera.near = radius * 0.01;
+        camera.far = controls.maxDistance + radius * 2;
         camera.position.copy(distance > 0 ? camera.position.normalize() : direction).multiplyScalar(fitDistance * zoom);
         controls.update();
       }

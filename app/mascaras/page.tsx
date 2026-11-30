@@ -17,11 +17,11 @@ export default function MasksPage() {
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-16">
         <p className="mb-3 text-sm font-medium text-[#ffac7c]">La Fragua / Proyectos</p>
         <h1 className="text-4xl font-semibold sm:text-6xl">Máscaras</h1>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {masks.map(({ slug, name }) => (
             <Link key={slug} href={maskHref(slug)} prefetch={false} className="group min-w-0 overflow-hidden rounded-lg border border-white/15 bg-[#202323] transition hover:border-[#ffac7c]">
               <div className="relative aspect-square bg-[#171a1a]">
-                <Image src={maskPoster(slug)} alt="" fill sizes="(max-width: 1023px) 50vw, 25vw" className="object-cover" />
+                <Image src={maskPoster(slug)} alt="" fill sizes="(max-width: 1023px) 50vw, 33vw" className="object-cover" />
               </div>
               <div className="flex min-h-16 items-center justify-between gap-2 border-t border-white/10 p-3 sm:p-4">
                 <h2 className="text-sm font-semibold sm:text-base">{name}</h2>

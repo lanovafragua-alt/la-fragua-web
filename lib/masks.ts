@@ -3,6 +3,8 @@ export const masks = [
   { slug: "samurai", name: "Máscara samurái", angle: 0 },
   { slug: "casco-sci-fi", name: "Casco sci-fi", angle: 0 },
   { slug: "calavera", name: "Máscara calavera", angle: 0 },
+  { slug: "halloween", name: "Máscara Halloween", angle: 0 },
+  { slug: "oni", name: "Máscara Oni", angle: 0 },
 ] as const;
 
 export const masksPath = "/mascaras/";
