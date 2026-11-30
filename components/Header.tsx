@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
+import { MaskMenu } from "@/components/MaskMenu";
 import { routes } from "@/lib/site";
 
 export function Header() {
@@ -50,13 +51,13 @@ export function Header() {
           : "border-white/10 bg-forge-950/86 text-bone"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group flex min-w-0 items-center gap-3 transition"
+          className="group flex min-w-0 items-center gap-1.5 transition sm:gap-3"
           aria-label="La Fragua, inicio"
         >
-          <span className="grid size-11 shrink-0 place-items-center">
+          <span className="grid size-9 shrink-0 place-items-center sm:size-11">
             <Image
               src={
                 isLightPage
@@ -67,11 +68,11 @@ export function Header() {
               width={88}
               height={88}
               priority
-              className="size-11 object-contain"
+              className="size-full object-contain"
             />
           </span>
           <span className="min-w-0 leading-none">
-            <span className="block truncate text-sm font-semibold uppercase tracking-[0.24em]">
+            <span className="block truncate text-xs font-semibold uppercase sm:text-sm sm:tracking-[0.24em]">
               La Fragua
             </span>
             <span
@@ -84,7 +85,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Principal">
+        <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Principal">
           {routes.map((route) => {
             const isActive =
               route.href === "/"
@@ -111,9 +112,10 @@ export function Header() {
           })}
         </nav>
 
+        <MaskMenu key={normalizedPathname} pathname={normalizedPathname} />
         <Link
           href={buyHref}
-          className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${
+          className={`shrink-0 rounded-full px-3 py-2 text-sm font-semibold transition sm:px-4 ${
             isLightPage
               ? "bg-zinc-950 text-white hover:bg-ember-500"
               : "bg-ember-500 text-white hover:bg-ember-300"

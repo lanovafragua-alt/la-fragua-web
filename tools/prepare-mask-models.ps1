@@ -1,0 +1,21 @@
+param([string]$SourceDirectory = (Join-Path $HOME 'Downloads'))
+
+$ErrorActionPreference = 'Stop'
+$destination = Join-Path $PSScriptRoot '../public/models/mascaras'
+New-Item -ItemType Directory -Path $destination -Force | Out-Null
+
+$sources = [ordered]@{
+    'mascara-negra' = 'black mask 3d model.glb'
+    'samurai'       = 'samurai mask 3d model.glb'
+    'casco-sci-fi'  = 'sci-fi helmet 3d model.glb'
+    'calavera'      = 'skull mask 3d model_Clone1.glb'
+}
+
+foreach ($slug in $sources.Keys) {
+    $inputPath = Join-Path $SourceDirectory $sources[$slug]
+    $outputPath = Join-Path $destination "$slug.glb"
+    & npx.cmd --yes '@gltf-transform/cli@4.5.0' optimize $inputPath $outputPath `
+        --simplify-ratio 0.075 --simplify-error 0.003 --compress draco `
+        --texture-size 1536 --texture-compress webp
+    if ($LASTEXITCODE -ne 0) { throw "Could not prepare $slug" }
+}

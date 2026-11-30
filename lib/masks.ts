@@ -1,0 +1,10 @@
+export const masks = [
+  { slug: "mascara-negra", name: "Máscara negra", angle: 0 },
+  { slug: "samurai", name: "Máscara samurái", angle: 0 },
+  { slug: "casco-sci-fi", name: "Casco sci-fi", angle: 0 },
+  { slug: "calavera", name: "Máscara calavera", angle: 0 },
+] as const;
+
+export const masksPath = "/mascaras/";
+export const maskHref = (slug: string) => `${masksPath}${slug}/`;
+export const maskPoster = (slug: string) => `/images/mascaras/${slug}.webp`;

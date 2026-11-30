@@ -97,3 +97,14 @@ pnpm build
 No se publica una dirección doméstica ni una ficha de Google Maps hasta
 confirmar municipio y atención presencial real. Los envíos por mensajería no
 equivalen a un negocio que visita a sus clientes.
+
+## Máscaras
+
+`/mascaras/` enlaza cuatro fichas con visor 3D. Los nombres se mantienen en
+`lib/masks.ts`; se pueden cambiar sin modificar los slugs compartidos.
+Las fichas son públicas y llevan `noindex`: este ajuste no restringe el acceso.
+
+El listado usa miniaturas de los propios modelos. Cada ficha carga un único GLB
+optimizado desde `public/models/mascaras/`. Para regenerar los archivos desde
+los originales, usa `tools/prepare-mask-models.ps1 -SourceDirectory RUTA` y
+actualiza las miniaturas correspondientes en `public/images/mascaras/`.

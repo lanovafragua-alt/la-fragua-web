@@ -18,7 +18,9 @@ export function AscuasGuide() {
     pathname === "/focus-mode" ||
     pathname === "/focus-mode/" ||
     pathname === "/tienda" ||
-    pathname === "/tienda/"
+    pathname === "/tienda/" ||
+    pathname === "/mascaras" ||
+    pathname.startsWith("/mascaras/")
   ) {
     return null;
   }
