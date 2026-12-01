@@ -15,6 +15,7 @@ $sources = [ordered]@{
     'halloween'     = 'Mascara Halloween.glb'
     'oni'           = 'Mascara ONI.glb'
     'guerrera'      = 'warrior mask 3d model.glb'
+    'calavera-plateada' = 'f0f05be5-8358-47f6-a4a4-e9303610e6ae.glb'
 }
 
 if (!$Slugs) { $Slugs = $sources.Keys }
@@ -22,8 +23,9 @@ foreach ($slug in $Slugs) {
     if (!$sources.Contains($slug)) { throw "Unknown mask: $slug" }
     $inputPath = Join-Path $SourceDirectory $sources[$slug]
     $outputPath = Join-Path $destination "$slug.glb"
+    $ratio = if ($slug -eq 'calavera-plateada') { '0.03' } else { '0.075' }
     & npx.cmd --yes '@gltf-transform/cli@4.5.0' optimize $inputPath $outputPath `
-        --simplify-ratio 0.075 --simplify-error 0.003 --compress draco `
+        --simplify-ratio $ratio --simplify-error 0.003 --compress draco `
         --texture-size 1536 --texture-compress webp
     if ($LASTEXITCODE -ne 0) { throw "Could not prepare $slug" }
 }
