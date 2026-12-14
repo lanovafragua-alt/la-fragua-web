@@ -1,5 +1,5 @@
 export const masks = [
-  { slug: "mascara-negra", name: "Máscara negra", priceFrom: 85, angle: 0 },
+  { slug: "mascara-negra", name: "Máscara negra", priceFrom: 100, angle: 0 },
   { slug: "samurai", name: "Máscara samurái", priceFrom: 130, angle: 0 },
   { slug: "casco-sci-fi", name: "Máscara Stormtrooper", priceFrom: 145, angle: 0 },
   { slug: "calavera", name: "Máscara calavera", priceFrom: 125, angle: 0 },
