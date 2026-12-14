@@ -1,8 +1,11 @@
 "use client";
 
-import { ArrowRight, PackageCheck, Search, ShoppingBag, Truck, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, PackageCheck, Search, ShoppingBag, Truck, X } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
+import { MaskGrid } from "@/components/MaskGrid";
 import { StorefrontProductCard } from "@/components/StorefrontProductCard";
+import { masks, masksPath } from "@/lib/masks";
 import { catalogProducts, contact, customProjectHref } from "@/lib/site";
 
 const categories = [
@@ -25,20 +28,27 @@ const categories = [
   },
 ];
 
-function searchable(value: string) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function searchWords(value: string) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 }
 
 export function Storefront() {
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const selectedCategory = categories.find((item) => item.id === category)!;
+  const terms = searchWords(query);
+  const matchesSearch = (text: string) => {
+    const words = searchWords(text);
+    return terms.every((term) => words.some((word) => word.startsWith(term)));
+  };
   const products = catalogProducts.filter((product) => {
     const matchesCategory = category === "all" || selectedCategory.slugs.includes(product.slug);
-    const matchesQuery = searchable(`${product.name} ${product.category} ${product.summary}`)
-      .includes(searchable(query.trim()));
-    return matchesCategory && matchesQuery;
+    return matchesCategory && matchesSearch(`${product.name} ${product.category} ${product.summary}`);
   });
+  const matchingMasks = category === "all" && terms.length > 0
+    ? masks.filter(({ name }) => matchesSearch(`${name} máscaras personalizadas de airsoft a medida cosplay`))
+    : [];
+  const resultCount = products.length + matchingMasks.length;
 
   return (
     <div className="storefront-page bg-white text-zinc-950">
@@ -52,7 +62,10 @@ export function Storefront() {
               Objetos con fuego propio.
             </p>
             <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-600">
-              Lámparas, accesorios gaming y decoración impresa en 3D.
+              Lámparas, accesorios gaming, decoración y{" "}
+              <Link href={masksPath} className="inline-flex items-center gap-1 font-semibold text-zinc-950 underline underline-offset-4 hover:text-oxide-500">
+                máscaras a medida <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
             </p>
           </div>
           <a href={contact.etsy} target="_blank" rel="noreferrer" className="hidden items-center gap-2 text-sm font-medium text-zinc-600 transition hover:text-zinc-950 sm:inline-flex">
@@ -95,20 +108,26 @@ export function Storefront() {
 
         <div className="flex flex-wrap items-center justify-between gap-2 py-4 text-xs text-zinc-500">
           <p role="status" aria-live="polite">
-            {products.length} {products.length === 1 ? "producto" : "productos"}
+            {resultCount} {resultCount === 1 ? "producto" : "productos"}
           </p>
           <p className="flex items-center gap-1.5">
             <Truck className="size-3.5" aria-hidden="true" />Nacex con seguimiento
           </p>
         </div>
 
-        {products.length ? (
+        {matchingMasks.length > 0 && (
+          <div className="mb-8">
+            <MaskGrid models={matchingMasks} />
+          </div>
+        )}
+        {products.length > 0 && (
           <div className="grid grid-cols-2 items-stretch gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 xl:grid-cols-4">
             {products.map((product, index) => (
               <StorefrontProductCard key={product.slug} product={product} priority={index < 4} />
             ))}
           </div>
-        ) : (
+        )}
+        {!resultCount && (
           <div className="py-20 text-center">
             <Search className="mx-auto size-6 text-zinc-400" aria-hidden="true" />
             <h2 className="mt-4 text-xl font-semibold">No encontramos ese producto.</h2>

@@ -29,6 +29,21 @@ export const contact = {
 const mailto = (subject: string, body: string) =>
   `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
+export const maskQuoteHref = (model?: string) => mailto(
+  `Presupuesto: ${model ?? "máscara personalizada"}`,
+  [
+    "¡Hola, Ascuas!",
+    model
+      ? `Me gustaría adaptar el modelo «${model}» a mi medida.`
+      : "Me gustaría encargar una máscara desde cero.",
+    "",
+    "Mi idea y colores:",
+    "Material o acabado:",
+    "Para cuándo la necesito:",
+    "Zona de envío:",
+  ].join("\n"),
+);
+
 export const customProjectHref = mailto(
   "Quiero crear un proyecto con La Fragua",
   [

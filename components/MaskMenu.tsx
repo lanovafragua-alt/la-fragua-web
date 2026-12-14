@@ -21,6 +21,7 @@ export function MaskMenu({ pathname }: { pathname: string }) {
 
   const links = [
     { href: masksPath, label: "Ver todas" },
+    { href: `${masksPath}#encargos`, label: "Encargos a medida" },
     ...masks.map(({ slug, name }) => ({ href: maskHref(slug), label: name })),
   ];
 
@@ -54,10 +55,10 @@ export function MaskMenu({ pathname }: { pathname: string }) {
         id="mask-nav"
         hidden={!open}
         aria-label="Máscaras"
-        className="absolute right-0 top-full mt-2 max-h-[calc(100dvh-5rem)] w-48 overflow-y-auto rounded-lg border border-zinc-200 bg-white p-1 text-zinc-950 shadow-lg"
+        className="absolute right-0 top-full mt-2 max-h-[calc(100dvh-5rem)] w-[min(15rem,calc(100vw-7rem))] overflow-y-auto rounded-lg border border-zinc-200 bg-white p-1 text-zinc-950 shadow-lg"
       >
         {links.map(({ href, label }) => {
-          const active = pathname === href.slice(0, -1);
+          const active = pathname === href.replace(/\/$/, "");
           return (
             <Link
               key={href}

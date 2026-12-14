@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { MaskContact, MaskDelivery, MaskSafety } from "@/components/MaskOrder";
 import { MaskViewer } from "@/components/MaskViewer";
-import { maskHref, maskPoster, masks, masksPath } from "@/lib/masks";
+import { handPaintingFrom, maskHref, maskPoster, masks, masksPath } from "@/lib/masks";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: MaskPageProps): Promise<Metad
 
   return pageMetadata({
     title: `${mask.name} en 3D`,
-    description: `Explora el modelo 3D de ${mask.name.toLowerCase()} en La Fragua.`,
+    description: `${mask.name} desde ${mask.priceFrom} €. Explórala en 3D y pide presupuesto a medida. Envío incluido a España peninsular.`,
     path: maskHref(mask.slug),
     image: maskPoster(mask.slug),
     noIndex: true,
@@ -36,14 +37,33 @@ export default async function MaskPage({ params }: MaskPageProps) {
   const nextMask = masks[(index + 1) % masks.length];
 
   return (
-    <section className="bg-[#171a1a] text-bone">
-      <div className="mx-auto max-w-7xl px-5 pb-1 pt-6 sm:px-8 sm:pt-10">
+    <section className="scroll-mt-20 bg-[#171a1a] text-bone">
+      <div className="mx-auto max-w-7xl px-5 pt-3 sm:px-8 sm:pt-6">
         <Link href={masksPath} className="inline-flex min-h-11 items-center gap-2 text-sm text-zinc-300 hover:text-white">
           <ArrowLeft size={16} aria-hidden="true" /> Máscaras
         </Link>
-        <h1 className="mt-1 text-3xl font-semibold sm:text-5xl">{mask.name}</h1>
+        <div className="mt-1 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+          <h1 className="text-3xl font-semibold sm:text-5xl">{mask.name}</h1>
+          <p className="whitespace-nowrap text-xl font-semibold text-ember-300 sm:text-2xl">Desde {mask.priceFrom} €</p>
+        </div>
       </div>
       <MaskViewer key={mask.slug} {...mask} />
+      <div className="mx-auto grid max-w-7xl items-start gap-5 border-t border-white/15 px-5 py-6 sm:px-8 lg:grid-cols-[1fr_auto]">
+        <div className="lg:col-start-2 lg:row-start-1">
+          <MaskContact model={mask.name} />
+        </div>
+        <div className="max-w-2xl space-y-3">
+          <MaskDelivery />
+          <p className="text-sm leading-6 text-zinc-300">
+            Adapto este modelo a tu cara con una foto frontal y tus medidas. Incluye espumas y correa.
+            El precio final depende de los cambios, el material y los colores. Pintado a mano desde {handPaintingFrom} € extra.
+          </p>
+          <MaskSafety />
+          <Link href={`${masksPath}#proceso`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ember-300 hover:text-ember-200">
+            Cómo encargarla <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 border-t border-white/15 px-5 py-3 sm:px-8">
         <span className="text-xs font-medium tabular-nums text-zinc-400">
           {String(index + 1).padStart(2, "0")} / {String(masks.length).padStart(2, "0")}
