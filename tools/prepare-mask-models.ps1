@@ -21,6 +21,8 @@ $sources = [ordered]@{
     'espectro'      = 'Mascara artista 1.glb'
     'obsidiana'     = 'Mascara 2.glb'
     'insignia'      = 'Mascara artista 3.glb'
+    'master-chief-halo' = 'master chief helmet 3d model.glb'
+    'subzero-mortal-kombat' = 'MAscara SubZero.glb'
 }
 
 if (!$Slugs) { $Slugs = $sources.Keys }
