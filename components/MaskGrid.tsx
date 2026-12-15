@@ -29,9 +29,13 @@ export function MaskGrid({ models }: { models: readonly Mask[] }) {
             <div className="flex grow flex-col justify-between gap-2 border-t border-white/10 bg-white/[0.03] p-3 sm:p-4">
               <h2 className="text-sm font-semibold leading-snug sm:text-base">{name}</h2>
               <div className="flex items-center justify-between gap-1">
-                <p className="text-xs text-zinc-300">
-                  Desde <strong className="whitespace-nowrap text-lg font-semibold text-ember-300 sm:text-xl">{priceFrom} €</strong>
-                </p>
+                {priceFrom === null ? (
+                  <p className="text-sm font-semibold leading-7 text-ember-300">Consultar precio</p>
+                ) : (
+                  <p className="text-xs text-zinc-300">
+                    Desde <strong className="whitespace-nowrap text-lg font-semibold text-ember-300 sm:text-xl">{priceFrom} €</strong>
+                  </p>
+                )}
                 <ArrowUpRight size={17} className="shrink-0 text-zinc-400 group-hover:text-ember-300" aria-hidden="true" />
               </div>
             </div>

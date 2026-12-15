@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mail } from "lucide-react";
 import { MaskContact, MaskDelivery, MaskSafety } from "@/components/MaskOrder";
 import { MaskViewer } from "@/components/MaskViewer";
 import { handPaintingFrom, maskHref, maskPoster, masks, masksPath } from "@/lib/masks";
 import { pageMetadata } from "@/lib/seo";
+import { maskQuoteHref } from "@/lib/site";
 import { notFound } from "next/navigation";
 
 type MaskPageProps = { params: Promise<{ slug: string }> };
@@ -20,9 +21,10 @@ export async function generateMetadata({ params }: MaskPageProps): Promise<Metad
   const mask = masks.find((item) => item.slug === slug);
   if (!mask) return {};
 
+  const price = mask.priceFrom === null ? "" : ` desde ${mask.priceFrom} €`;
   return pageMetadata({
     title: `${mask.name} en 3D`,
-    description: `${mask.name} desde ${mask.priceFrom} €. Explórala en 3D y pide presupuesto a medida. Envío incluido a España peninsular.`,
+    description: `${mask.name}${price}. Explórala en 3D y pide presupuesto a medida. Envío incluido a España peninsular.`,
     path: maskHref(mask.slug),
     image: maskPoster(mask.slug),
     noIndex: true,
@@ -44,7 +46,13 @@ export default async function MaskPage({ params }: MaskPageProps) {
         </Link>
         <div className="mt-1 flex flex-wrap items-baseline gap-x-6 gap-y-2">
           <h1 className="text-3xl font-semibold sm:text-5xl">{mask.name}</h1>
-          <p className="whitespace-nowrap text-xl font-semibold text-ember-300 sm:text-2xl">Desde {mask.priceFrom} €</p>
+          {mask.priceFrom === null ? (
+            <a href={maskQuoteHref(mask.name)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-ember-300 hover:text-ember-200">
+              <Mail size={18} aria-hidden="true" /> Consultar precio
+            </a>
+          ) : (
+            <p className="whitespace-nowrap text-xl font-semibold text-ember-300 sm:text-2xl">Desde {mask.priceFrom} €</p>
+          )}
         </div>
       </div>
       <MaskViewer key={mask.slug} {...mask} />
