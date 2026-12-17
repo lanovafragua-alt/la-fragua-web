@@ -25,6 +25,7 @@ $sources = [ordered]@{
     'subzero-mortal-kombat' = 'MAscara SubZero.glb'
     'scorpion'      = '5c64240c-1d48-4547-b4c5-0c13cc0bb244.glb'
     'hockey-viernes-13' = '737d93c9-ef02-411b-973c-6edccb478293.glb'
+    'ghost-call-of-duty-estilizada' = '875f8df0-0136-4be4-b8f3-067260c9fbae.glb'
 }
 
 if (!$Slugs) { $Slugs = $sources.Keys }
@@ -32,11 +33,11 @@ foreach ($slug in $Slugs) {
     if (!$sources.Contains($slug)) { throw "Unknown mask: $slug" }
     $inputPath = Join-Path $SourceDirectory $sources[$slug]
     $outputPath = Join-Path $destination "$slug.glb"
-    $ratio = if ($slug -in @('calavera-plateada', 'espectro', 'hockey-viernes-13')) { '0.03' } else { '0.075' }
+    $ratio = if ($slug -in @('calavera-plateada', 'espectro', 'hockey-viernes-13', 'ghost-call-of-duty-estilizada')) { '0.03' } else { '0.075' }
     $tempModel = $null
     try {
         # These exports contain zero-length VEC3 tangents instead of VEC4.
-        if ($slug -in @('scorpion', 'hockey-viernes-13')) {
+        if ($slug -in @('scorpion', 'hockey-viernes-13', 'ghost-call-of-duty-estilizada')) {
             $tempModel = Join-Path ([IO.Path]::GetTempPath()) "$slug-$([guid]::NewGuid()).glb"
             & npx.cmd --yes '@gltf-transform/cli@4.5.0' tangents $inputPath $tempModel --overwrite
             if ($LASTEXITCODE -ne 0) { throw "Could not rebuild tangents for $slug" }
