@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { type FormEvent, Suspense, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, CircleCheck, Copy, Loader2, Mail, Pencil, Send } from "lucide-react";
+import { type FormEvent, Suspense, useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Check, CircleCheck, Copy, ImagePlus, Loader2, Mail, Pencil, Send, Trash2 } from "lucide-react";
 import { MaskSafety } from "@/components/MaskOrder";
-import { colorPrice, extraColorPrice, hasMaskInbox, maskEstimate, maskPlans, maskRequestEmail, sendMaskRequest } from "@/lib/mask-request";
+import { MaskPrompt } from "@/components/MaskPrompt";
+import { extraColorPrice, hasMaskInbox, maskEstimate, maskPlans, maskRequestEmail, sendMaskRequest } from "@/lib/mask-request";
 import { maskPoster, masks, type Mask } from "@/lib/masks";
 import { contact } from "@/lib/site";
 
@@ -52,7 +53,7 @@ function PlanPicker({ plan, model, onChange }: { plan: number; model?: Mask; onC
           <span className="grow">
             <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <span className="text-base font-semibold sm:text-lg">{index < 3 && `${index + 1}. `}{name}</span>
-              <span className="whitespace-nowrap font-semibold text-ember-300">{maskEstimate(index, 2, model?.priceFrom)}</span>
+              <span className="whitespace-nowrap font-semibold text-ember-300">{maskEstimate(index, model?.priceFrom)}</span>
             </span>
             {descriptions[index] && (
               <span className="mt-1 block text-sm leading-5 text-zinc-300 [&_strong]:text-bone">{descriptions[index]}</span>
@@ -61,6 +62,17 @@ function PlanPicker({ plan, model, onChange }: { plan: number; model?: Mask; onC
         </label>
       ))}
     </fieldset>
+  );
+}
+
+type Reference = { file: File; url: string };
+
+function ReferencePreview({ image }: { image: Reference }) {
+  return (
+    <figure className="flex items-center gap-3 text-sm text-zinc-300">
+      <Image src={image.url} unoptimized alt="Referencia para tu máscara" width={104} height={104} className="size-24 shrink-0 rounded-md object-contain" />
+      <figcaption className="wrap-anywhere">{image.file.name}</figcaption>
+    </figure>
   );
 }
 
@@ -80,6 +92,7 @@ function EmailBackup({ draft, failed }: { draft: ReturnType<typeof maskRequestEm
   return (
     <div role="status" className="space-y-2 border-l-2 border-ember-300 pl-4 text-sm leading-6">
       <p>{failed ? "No he podido confirmar el envío. Puedes reintentarlo o enviar la solicitud por correo." : "Tu mensaje está preparado. Pulsa Enviar en tu correo para terminar."}</p>
+      {draft.imageName && <p className="wrap-anywhere text-ember-200">Adjunta {draft.imageName} en tu correo antes de enviarlo.</p>}
       <p>{contact.email}</p>
       <div className="flex flex-wrap gap-x-4">
         <a href={draft.href} className={secondary}><Mail size={16} /> Abrir correo</a>
@@ -95,7 +108,8 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
   const [plan, setPlan] = useState(0);
   const [model, setModel] = useState(initialModel);
   const [purpose, setPurpose] = useState("Por decidir");
-  const [colors, setColors] = useState(2);
+  const [image, setImage] = useState<Reference | null>(null);
+  const [fileError, setFileError] = useState("");
   const [flexible, setFlexible] = useState(false);
   const [full, setFull] = useState(false);
   const [idea, setIdea] = useState("");
@@ -106,18 +120,35 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
   const heading = useRef<HTMLHeadingElement>(null);
   const extraOnly = maskPlans[plan].price === null;
   const modelName = model?.name ?? (extraOnly ? "Otra máscara" : "Diseño desde cero");
-  const estimate = maskEstimate(plan, colors, model?.priceFrom);
+  const estimate = maskEstimate(plan, model?.priceFrom);
+  const needsIdea = extraOnly || (!model && !image);
   const separate = !extraOnly && (flexible || full || outside);
   const selection = {
     Modelo: modelName,
     Opcion: extraOnly ? maskPlans[plan].name : `${plan + 1}. ${maskPlans[plan].name}`,
     Uso: purpose,
-    Colores: extraOnly ? "" : `${colors} ${colors === 1 ? "color" : "colores"} de filamento`,
     Material: extraOnly ? "" : flexible ? "TPU flexible" : "PLA rígido",
     Cobertura: extraOnly ? "" : full ? "Mayor cobertura" : "Estándar",
     Idea: idea.trim(),
     Estimacion: estimate + (separate ? " + extras por presupuestar" : ""),
   };
+
+  useEffect(() => {
+    if (image) return () => URL.revokeObjectURL(image.url);
+  }, [image]);
+
+  function chooseImage(file: File | null) {
+    setFileError("");
+    if (!file) {
+      setImage(null);
+    } else if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || !file.size) {
+      setFileError("Elige una imagen JPG, PNG o WebP.");
+    } else if (file.size > 7_000_000) {
+      setFileError("La imagen supera los 7 MB. Elige otra más pequeña.");
+    } else {
+      setImage({ file, url: URL.createObjectURL(file) });
+    }
+  }
 
   function goTo(next: number) {
     setStep(next);
@@ -135,10 +166,11 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
     event.preventDefault();
     if (sending) return;
     if (step < 2) {
-      if (step === 1 && !idea.trim() && (extraOnly || !model)) {
+      if (step === 1 && needsIdea && !idea.trim()) {
         const notes = event.currentTarget.querySelector("textarea");
-        notes?.setCustomValidity("Cuéntame un poco más sobre tu idea.");
+        notes?.setCustomValidity(extraOnly ? "Indica qué extra necesitas." : "Cuéntame tu idea o sube una imagen.");
         notes?.reportValidity();
+        notes?.setCustomValidity("");
         return;
       }
       goTo(step + 1);
@@ -149,8 +181,9 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
     if (data.get("bot-field")) return;
     const body = new URLSearchParams({ "form-name": "mascaras", subject: "Presupuesto de máscara", ...selection });
     data.forEach((value, key) => body.set(key, String(value).trim()));
+    const file = image?.file ?? null;
     if (!direct) {
-      const message = maskRequestEmail(body);
+      const message = maskRequestEmail(body, file);
       setDraft(message);
       window.location.assign(message.href);
       return;
@@ -158,10 +191,10 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
     setSending(true);
     setDraft(null);
     try {
-      await sendMaskRequest(body);
+      await sendMaskRequest(body, file);
       goTo(3);
     } catch {
-      setDraft(maskRequestEmail(body));
+      setDraft(maskRequestEmail(body, file));
     } finally {
       setSending(false);
     }
@@ -228,8 +261,9 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
               </button>
             </div>
             <p>{selection.Opcion} · {purpose}</p>
-            {!extraOnly && <p>{selection.Colores} · {selection.Material} · Cobertura {full ? "ampliada" : "estándar"}</p>}
+            {!extraOnly && <p>{selection.Material} · Cobertura {full ? "ampliada" : "estándar"}</p>}
             {selection.Idea && <p className="whitespace-pre-wrap wrap-anywhere">{selection.Idea}</p>}
+            {image && <ReferencePreview image={image} />}
           </div>
         )}
       </div>
@@ -258,37 +292,50 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
             {!extraOnly && (
               <>
                 <fieldset>
-                  <legend className="mb-2 font-semibold">¿Cuántos colores impresos quieres?</legend>
-                  <div className="grid grid-cols-5 gap-1.5">
-                    {[1, 2, 3, 4, 5].map((count) => (
-                      <label key={count} className="flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-md border border-white/20 py-2 font-semibold has-checked:border-ember-300 has-checked:bg-ember-300/10 has-checked:text-ember-300 has-focus-visible:outline-2">
-                        <input type="radio" name="cantidad" className="sr-only" checked={colors === count} onChange={() => setColors(count)} />
-                        {count}
-                        {plan === 0 && <span className="text-xs font-normal">{colorPrice(count, model?.priceFrom)} €</span>}
+                  <legend className="mb-2 font-semibold">¿En qué material la quieres?</legend>
+                  <div className="grid grid-cols-2 gap-2">
+                    {["Plástico rígido (PLA)", "Flexible (TPU)"].map((label, index) => (
+                      <label key={label} className="flex min-h-12 cursor-pointer items-center justify-center rounded-md border border-white/20 px-2 py-2 text-center text-sm has-checked:border-ember-300 has-checked:bg-ember-300/10 has-checked:text-ember-300 has-focus-visible:outline-2">
+                        <input type="radio" name="material" className="sr-only" checked={flexible === (index === 1)} onChange={() => setFlexible(index === 1)} />
+                        {label}
                       </label>
                     ))}
                   </div>
                   <p className="mt-2 text-sm leading-6 text-zinc-300">
-                    {plan === 0 ? `Hasta 2 incluidos. +${extraColorPrice} € por color de filamento adicional.` : "Hasta 5 colores de filamento incluidos."} La pintura a mano está incluida.
+                    Hasta {plan === 0 ? 2 : 5} colores impresos incluidos. <strong className="text-bone">+{extraColorPrice} € por color de filamento adicional.</strong> La pintura a mano está incluida.
                   </p>
-                </fieldset>
-                <fieldset>
-                  <legend className="font-semibold">¿Algún cambio especial?</legend>
-                  <div className="flex flex-wrap gap-x-6 text-sm">
-                    <label className="flex min-h-11 cursor-pointer items-center gap-2"><input className="size-4 accent-ember-300" type="checkbox" checked={flexible} onChange={(e) => setFlexible(e.target.checked)} /> TPU flexible en lugar de PLA</label>
-                    <label className="flex min-h-11 cursor-pointer items-center gap-2"><input className="size-4 accent-ember-300" type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} /> Mayor cobertura</label>
-                  </div>
-                  <p className="text-sm text-zinc-400">Estos cambios se presupuestan por separado.</p>
+                  <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm"><input className="size-4 accent-ember-300" type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} /> Mayor cobertura</label>
+                  <p className="text-sm text-zinc-400">El TPU flexible y la mayor cobertura se presupuestan aparte.</p>
                 </fieldset>
               </>
             )}
             <label className="block font-semibold">
               {extraOnly ? "¿Qué extra necesitas?" : "Cuéntame tu idea"}
-              {model && !extraOnly && <span className="font-normal text-zinc-400"> (opcional)</span>}
-              <textarea rows={3} className={field} value={idea} onChange={(e) => { e.target.setCustomValidity(""); setIdea(e.target.value); }}
-                required={extraOnly || !model} maxLength={700}
+              {!needsIdea && <span className="font-normal text-zinc-400"> (opcional)</span>}
+              <textarea rows={3} className={field} value={idea} onChange={(e) => setIdea(e.target.value)}
+                required={needsIdea} maxLength={700}
                 placeholder={extraOnly ? "Por ejemplo, una peana para mi Oni." : "Colores, símbolos, acabados o una referencia que te inspire…"} />
             </label>
+            {!extraOnly && <MaskPrompt />}
+            <div className="space-y-2">
+              {image && <ReferencePreview image={image} />}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                <label className="flex min-h-12 grow cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-white/40 px-3 text-sm font-semibold hover:border-ember-300 has-focus-visible:outline-2 has-focus-visible:outline-ember-300">
+                  <ImagePlus size={18} aria-hidden="true" />
+                  {image ? "Cambiar imagen" : "Subir imagen de referencia"}
+                  <input type="file" name="Imagen" accept="image/jpeg,image/png,image/webp" className="sr-only"
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      if (file) chooseImage(file);
+                      event.target.value = "";
+                    }} />
+                </label>
+                {image && <button type="button" className={secondary} onClick={() => chooseImage(null)}><Trash2 size={16} aria-hidden="true" /> Quitar</button>}
+              </div>
+              <p className="text-xs leading-5 text-zinc-400">JPG, PNG o WebP · Máximo 7 MB</p>
+              {fileError && <p role="alert" className="text-sm text-ember-200">{fileError}</p>}
+              {image && direct === false && <p className="text-sm text-zinc-300">Esta es una vista previa. Al final, adjunta la imagen en tu correo.</p>}
+            </div>
           </>
         )}
         <fieldset hidden={step !== 2} disabled={step !== 2 || sending} className="space-y-4 text-sm font-semibold">
@@ -319,7 +366,7 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
         )}
         {step === 2 && <p className="text-sm leading-6 text-zinc-300">Es una solicitud de presupuesto, sin pago ni compromiso. Usaré tus datos para responder a este encargo.</p>}
         {step === 2 && direct === false && !draft && (
-          <p className="text-sm text-ember-200">Se abrirá tu correo con la solicitud preparada. Confirma el envío allí.</p>
+          <p className="text-sm text-ember-200">Se abrirá tu correo con la solicitud preparada. {image ? "Adjunta la imagen antes de enviarla." : "Confirma el envío allí."}</p>
         )}
         {draft && <EmailBackup draft={draft} failed={direct === true} />}
         <div className="flex flex-wrap items-center gap-3">

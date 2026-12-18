@@ -9,15 +9,10 @@ export const maskPlans = [
 
 export const extraColorPrice = 15;
 
-export function colorPrice(colors: number, modelPrice: number | null = null) {
-  const base = Math.max(maskPlans[0].price, modelPrice ?? 0);
-  return base + Math.max(0, colors - 2) * extraColorPrice;
-}
-
-export function maskEstimate(plan: number, colors: number, modelPrice: number | null = null) {
+export function maskEstimate(plan: number, modelPrice: number | null = null) {
   const { price, from } = maskPlans[plan];
   if (price === null) return "A consultar";
-  const amount = plan === 0 ? colorPrice(colors, modelPrice) : price;
+  const amount = plan === 0 ? Math.max(price, modelPrice ?? 0) : price;
   return `${from ? "Desde " : ""}${amount} €`;
 }
 
@@ -29,11 +24,16 @@ export async function hasMaskInbox() {
   return Boolean(doc.querySelector('form[name="mascaras"]:not([data-netlify]) input[name="form-name"][value="mascaras"]'));
 }
 
-export async function sendMaskRequest(data: URLSearchParams) {
+export async function sendMaskRequest(data: URLSearchParams, image: File | null) {
+  const multipart = new FormData();
+  if (image) {
+    data.forEach((value, key) => multipart.set(key, value));
+    multipart.set("Imagen", image);
+  }
   const response = await fetch("/__forms.html", {
     method: "POST",
-    body: data,
-    signal: AbortSignal.timeout(20000),
+    body: image ? multipart : data,
+    signal: AbortSignal.timeout(image ? 60000 : 20000),
   });
   if (!response.ok) throw new Error("No se pudo enviar la solicitud.");
 
@@ -43,15 +43,16 @@ export async function sendMaskRequest(data: URLSearchParams) {
   }
 }
 
-export function maskRequestEmail(data: URLSearchParams) {
+export function maskRequestEmail(data: URLSearchParams, image: File | null) {
   const body = [
     "Hola, La Fragua. Me gustaría pedir un presupuesto.",
     "",
     ...Array.from(data)
       .filter(([name, value]) => value && !["form-name", "bot-field", "subject"].includes(name))
       .map(([name, value]) => `${name === "name" ? "Nombre" : name}: ${value}`),
+    ...(image ? [`Imagen de referencia para adjuntar: ${image.name}`] : []),
   ].join("\n");
 
   const href = `mailto:${contact.email}?subject=${encodeURIComponent("Presupuesto de máscara")}&body=${encodeURIComponent(body)}`;
-  return { href, body };
+  return { href, body, imageName: image?.name };
 }

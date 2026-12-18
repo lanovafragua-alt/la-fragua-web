@@ -1,8 +1,8 @@
 import { ArrowDown, ChevronDown } from "lucide-react";
+import Image from "next/image";
 import { MaskConfigurator } from "@/components/MaskConfigurator";
 import { MaskGrid } from "@/components/MaskGrid";
 import { MaskDelivery } from "@/components/MaskOrder";
-import { MaskPrompt } from "@/components/MaskPrompt";
 import { maskPoster, masks, masksPath } from "@/lib/masks";
 import { pageMetadata } from "@/lib/seo";
 
@@ -16,8 +16,7 @@ export const metadata = pageMetadata({
 const questions = [
   {
     title: "¿Cómo empiezo si solo tengo una idea?",
-    answer: "Cuéntame qué tienes en mente o envíame una referencia por privado. Si quieres probar ideas con IA, cambia las opciones entre corchetes de este texto y mándame la imagen que más te guste.",
-    extra: <MaskPrompt />,
+    answer: "En el paso «Diseño» puedes contarme tu idea o subir una referencia. También tienes un texto para crear una imagen con ChatGPT y adjuntarla a tu solicitud.",
   },
   {
     title: "¿Qué necesitas para ajustarla a mi cara?",
@@ -63,19 +62,24 @@ export default function MasksPage() {
       <section id="proceso" className="mx-auto grid max-w-7xl scroll-mt-16 gap-6 px-4 py-10 sm:px-8 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-14">
         <h2 className="text-3xl font-semibold sm:text-4xl">Cómo encargarla</h2>
         <div className="divide-y divide-white/15 border-y border-white/15">
-          {questions.map(({ title, answer, extra }) => (
+          {questions.map(({ title, answer }) => (
             <details key={title} className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold hover:text-ember-300 [&::-webkit-details-marker]:hidden">
                 {title}<ChevronDown size={18} aria-hidden="true" className="shrink-0 text-ember-300 group-open:rotate-180" />
               </summary>
               <div className="pb-5 text-sm leading-6 text-zinc-300">
                 <p>{answer}</p>
-                {extra}
               </div>
             </details>
           ))}
         </div>
       </section>
+      <a href="/images/mascaras/mascaras-la-fragua.png" target="_blank" rel="noopener noreferrer"
+        className="mx-auto block max-w-lg px-4 pb-10 sm:px-0">
+        <Image src="/images/mascaras/mascaras-la-fragua.png" width={1080} height={1920}
+          alt="Ampliar la guía de máscaras: a tu medida desde 130 €, con expositor 200 € y con gafas y malla desde 250 €."
+          sizes="(max-width: 512px) 100vw, 512px" className="h-auto w-full" />
+      </a>
     </div>
   );
 }

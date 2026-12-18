@@ -18,7 +18,7 @@
       <input type="email" name="email" />
       <input name="bot-field" />
     </form>
-    <form name="mascaras" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <form name="mascaras" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="mascaras" />
       <input type="hidden" name="subject" />
       <input name="bot-field" />
@@ -29,10 +29,10 @@
       <input name="Modelo" />
       <input name="Opcion" />
       <input name="Uso" />
-      <input name="Colores" />
       <input name="Material" />
       <input name="Cobertura" />
       <textarea name="Idea"></textarea>
+      <input type="file" name="Imagen" />
       <input name="Estimacion" />
     </form>
   </body>
