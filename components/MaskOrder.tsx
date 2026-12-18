@@ -1,15 +1,17 @@
-import { Clock3, Mail, Send, Truck } from "lucide-react";
-import { contact, maskQuoteHref } from "@/lib/site";
+import { Clock3, Send, SlidersHorizontal, Truck } from "lucide-react";
+import Link from "next/link";
+import { maskOrderHref } from "@/lib/masks";
+import { contact } from "@/lib/site";
 
-export function MaskContact({ model }: { model?: string }) {
+export function MaskContact({ slug }: { slug: string }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-5">
-      <a
-        href={maskQuoteHref(model)}
+      <Link
+        href={maskOrderHref(slug)}
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ember-300 px-4 text-sm font-semibold text-zinc-950 transition hover:bg-ember-200 sm:px-5"
       >
-        <Mail size={17} aria-hidden="true" /> Pedir presupuesto
-      </a>
+        <SlidersHorizontal size={17} aria-hidden="true" /> Configurar mi máscara
+      </Link>
       <a
         href={contact.instagram}
         target="_blank"

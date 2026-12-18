@@ -23,4 +23,5 @@ export const masks = [
 export type Mask = (typeof masks)[number];
 export const masksPath = "/mascaras/";
 export const maskHref = (slug: string) => `${masksPath}${slug}/`;
+export const maskOrderHref = (slug: string) => `${masksPath}?modelo=${encodeURIComponent(slug)}#encargos`;
 export const maskPoster = (slug: string) => `/images/mascaras/${slug}.webp`;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Mail } from "lucide-react";
 import { MaskContact, MaskDelivery, MaskSafety } from "@/components/MaskOrder";
 import { MaskViewer } from "@/components/MaskViewer";
-import { maskHref, maskPoster, masks, masksPath } from "@/lib/masks";
+import { maskHref, maskOrderHref, maskPoster, masks, masksPath } from "@/lib/masks";
 import { pageMetadata } from "@/lib/seo";
 import { maskQuoteHref } from "@/lib/site";
 import { notFound } from "next/navigation";
@@ -47,9 +47,9 @@ export default async function MaskPage({ params }: MaskPageProps) {
         <div className="mt-1 flex flex-wrap items-baseline gap-x-6 gap-y-2">
           <h1 className="text-3xl font-semibold sm:text-5xl">{mask.name}</h1>
           {mask.priceFrom === null ? (
-            <a href={maskQuoteHref(mask.name)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-ember-300 hover:text-ember-200">
-              <Mail size={18} aria-hidden="true" /> Consultar precio
-            </a>
+            <Link href={maskOrderHref(mask.slug)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-ember-300 hover:text-ember-200">
+              Consultar precio <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           ) : (
             <p className="whitespace-nowrap text-xl font-semibold text-ember-300 sm:text-2xl">Desde {mask.priceFrom} €</p>
           )}
@@ -58,7 +58,7 @@ export default async function MaskPage({ params }: MaskPageProps) {
       <MaskViewer key={mask.slug} {...mask} />
       <div className="mx-auto grid max-w-7xl items-start gap-5 border-t border-white/15 px-5 py-6 sm:px-8 lg:grid-cols-[1fr_auto]">
         <div className="lg:col-start-2 lg:row-start-1">
-          <MaskContact model={mask.name} />
+          <MaskContact slug={mask.slug} />
         </div>
         <div className="max-w-2xl space-y-3">
           <MaskDelivery />
@@ -69,9 +69,9 @@ export default async function MaskPage({ params }: MaskPageProps) {
           </p>
           <MaskSafety />
           <div className="flex flex-wrap gap-x-6 text-sm font-semibold text-ember-300">
-            <Link href={`${masksPath}#encargos`} className="inline-flex min-h-11 items-center gap-2 hover:text-ember-200">
-              Opciones a medida y precios <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <a href={maskQuoteHref(mask.name)} className="inline-flex min-h-11 items-center gap-2 hover:text-ember-200">
+              <Mail size={16} aria-hidden="true" /> Escribir por correo
+            </a>
             <Link href={`${masksPath}#proceso`} className="inline-flex min-h-11 items-center gap-2 hover:text-ember-200">
               Cómo encargarla <ArrowRight size={16} aria-hidden="true" />
             </Link>
