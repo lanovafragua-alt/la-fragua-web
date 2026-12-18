@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Mail } from "lucide-react";
 import { MaskContact, MaskDelivery, MaskSafety } from "@/components/MaskOrder";
 import { MaskViewer } from "@/components/MaskViewer";
-import { handPaintingFrom, maskHref, maskPoster, masks, masksPath } from "@/lib/masks";
+import { maskHref, maskPoster, masks, masksPath } from "@/lib/masks";
 import { pageMetadata } from "@/lib/seo";
 import { maskQuoteHref } from "@/lib/site";
 import { notFound } from "next/navigation";
@@ -63,13 +63,19 @@ export default async function MaskPage({ params }: MaskPageProps) {
         <div className="max-w-2xl space-y-3">
           <MaskDelivery />
           <p className="text-sm leading-6 text-zinc-300">
-            Adapto este modelo a tu cara con una foto frontal y tus medidas. Incluye espumas y correa.
-            El precio final depende de los cambios, el material y los colores. Pintado a mano desde {handPaintingFrom} € extra.
+            Adapto este modelo a tu cara con una foto frontal y tus medidas.
+            Incluye hasta 3 revisiones, pintura a mano, almohadillas y correa.
+            El precio final depende del material, los colores impresos y los extras.
           </p>
           <MaskSafety />
-          <Link href={`${masksPath}#proceso`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ember-300 hover:text-ember-200">
-            Cómo encargarla <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap gap-x-6 text-sm font-semibold text-ember-300">
+            <Link href={`${masksPath}#encargos`} className="inline-flex min-h-11 items-center gap-2 hover:text-ember-200">
+              Opciones a medida y precios <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link href={`${masksPath}#proceso`} className="inline-flex min-h-11 items-center gap-2 hover:text-ember-200">
+              Cómo encargarla <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 border-t border-white/15 px-5 py-3 sm:px-8">

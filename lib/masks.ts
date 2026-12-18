@@ -24,4 +24,3 @@ export type Mask = (typeof masks)[number];
 export const masksPath = "/mascaras/";
 export const maskHref = (slug: string) => `${masksPath}${slug}/`;
 export const maskPoster = (slug: string) => `/images/mascaras/${slug}.webp`;
-export const handPaintingFrom = 30;

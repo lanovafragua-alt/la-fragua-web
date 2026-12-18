@@ -39,7 +39,7 @@ export function MaskDelivery() {
 export function MaskSafety() {
   return (
     <p className="text-sm leading-6 text-zinc-400">
-      Para airsoft, ni la máscara ni la rejilla sustituyen la{" "}
+      Para airsoft, ni la máscara ni la malla metálica sustituyen la{" "}
       <a
         href="https://federacion-espa-airsoft.es/normativa-f-e-a/"
         target="_blank"

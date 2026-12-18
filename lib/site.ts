@@ -37,7 +37,8 @@ export const maskQuoteHref = (model?: string) => mailto(
       ? `Me gustaría adaptar el modelo «${model}» a mi medida.`
       : "Me gustaría encargar una máscara desde cero.",
     "",
-    "Mi idea y colores:",
+    "Opción (1, 2 o 3) o extra que quiero añadir:",
+    "Mi idea y colores de impresión:",
     "Material o acabado:",
     "Para cuándo la necesito:",
     "Zona de envío:",
