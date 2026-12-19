@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 const questions = [
   {
     title: "¿Cómo empiezo si solo tengo una idea?",
-    answer: "En el paso «Diseño» puedes contarme tu idea o subir una referencia. También tienes un texto para crear una imagen con ChatGPT y adjuntarla a tu solicitud.",
+    answer: "Puedes pasar directamente al resumen y dejarme tu correo. Te escribiré para concretar el diseño. Si quieres, también puedes subir una referencia o crearla con el texto para ChatGPT.",
   },
   {
     title: "¿Qué necesitas para ajustarla a mi cara?",

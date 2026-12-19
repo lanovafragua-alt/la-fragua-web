@@ -112,7 +112,7 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
   const [fileError, setFileError] = useState("");
   const [flexible, setFlexible] = useState(false);
   const [full, setFull] = useState(false);
-  const [idea, setIdea] = useState("");
+  const [extraDetails, setExtraDetails] = useState("");
   const [outside, setOutside] = useState(false);
   const [sending, setSending] = useState(false);
   const [direct, setDirect] = useState<boolean | null>(null);
@@ -121,7 +121,6 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
   const extraOnly = maskPlans[plan].price === null;
   const modelName = model?.name ?? (extraOnly ? "Otra máscara" : "Diseño desde cero");
   const estimate = maskEstimate(plan, model?.priceFrom);
-  const needsIdea = extraOnly || (!model && !image);
   const separate = !extraOnly && (flexible || full || outside);
   const selection = {
     Modelo: modelName,
@@ -129,7 +128,7 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
     Uso: purpose,
     Material: extraOnly ? "" : flexible ? "TPU flexible" : "PLA rígido",
     Cobertura: extraOnly ? "" : full ? "Mayor cobertura" : "Estándar",
-    Idea: idea.trim(),
+    Idea: extraOnly ? extraDetails.trim() : "",
     Estimacion: estimate + (separate ? " + extras por presupuestar" : ""),
   };
 
@@ -166,13 +165,6 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
     event.preventDefault();
     if (sending) return;
     if (step < 2) {
-      if (step === 1 && needsIdea && !idea.trim()) {
-        const notes = event.currentTarget.querySelector("textarea");
-        notes?.setCustomValidity(extraOnly ? "Indica qué extra necesitas." : "Cuéntame tu idea o sube una imagen.");
-        notes?.reportValidity();
-        notes?.setCustomValidity("");
-        return;
-      }
       goTo(step + 1);
       return;
     }
@@ -309,14 +301,13 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
                 </fieldset>
               </>
             )}
-            <label className="block font-semibold">
-              {extraOnly ? "¿Qué extra necesitas?" : "Cuéntame tu idea"}
-              {!needsIdea && <span className="font-normal text-zinc-400"> (opcional)</span>}
-              <textarea rows={3} className={field} value={idea} onChange={(e) => setIdea(e.target.value)}
-                required={needsIdea} maxLength={700}
-                placeholder={extraOnly ? "Por ejemplo, una peana para mi Oni." : "Colores, símbolos, acabados o una referencia que te inspire…"} />
-            </label>
-            {!extraOnly && <MaskPrompt />}
+            {extraOnly ? (
+              <label className="block font-semibold">
+                ¿Qué extra necesitas? <span className="font-normal text-zinc-400">(opcional)</span>
+                <textarea rows={3} className={field} value={extraDetails} onChange={(e) => setExtraDetails(e.target.value)}
+                  maxLength={700} placeholder="Por ejemplo, una peana para mi Oni." />
+              </label>
+            ) : <MaskPrompt />}
             <div className="space-y-2">
               {image && <ReferencePreview image={image} />}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
@@ -332,7 +323,7 @@ function MaskBuilder({ initialModel, onReset }: { initialModel?: Mask; onReset?:
                 </label>
                 {image && <button type="button" className={secondary} onClick={() => chooseImage(null)}><Trash2 size={16} aria-hidden="true" /> Quitar</button>}
               </div>
-              <p className="text-xs leading-5 text-zinc-400">JPG, PNG o WebP · Máximo 7 MB</p>
+              <p className="text-xs leading-5 text-zinc-400">Imagen opcional · JPG, PNG o WebP · Máximo 7 MB</p>
               {fileError && <p role="alert" className="text-sm text-ember-200">{fileError}</p>}
               {image && direct === false && <p className="text-sm text-zinc-300">Esta es una vista previa. Al final, adjunta la imagen en tu correo.</p>}
             </div>
