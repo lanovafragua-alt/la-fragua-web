@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight, PackageCheck, Search, ShoppingBag, Truck, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { MaskGrid } from "@/components/MaskGrid";
@@ -30,6 +31,36 @@ const categories = [
 
 function searchWords(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+function AirsoftConfigurator() {
+  return (
+    <a
+      id="configurador"
+      href="https://configurea.com/c/oclock-tr9382/configurador/rossi/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group mt-6 grid scroll-mt-24 overflow-hidden rounded-lg bg-[#151517] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember-500 md:grid-cols-2 md:items-center"
+    >
+      <div className="relative overflow-hidden md:order-last">
+        <Image src="/images/rossi-sentinel.jpg" alt="Vista 3D de la Rossi Sentinel Beta 9" width={1240} height={680}
+          sizes="(min-width: 1280px) 608px, (min-width: 768px) 50vw, 100vw"
+          className="w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
+        <div aria-hidden="true" className="absolute inset-0 shadow-[inset_0_-28px_25px_-10px_#151517] md:shadow-[inset_32px_0_30px_-10px_#151517]" />
+      </div>
+      <div className="px-5 pb-6 md:py-7 md:pl-8 lg:pl-10">
+        <p className="text-sm font-semibold text-ember-300">O’Clock Airsoft · Rossi Sentinel Beta 9</p>
+        <h2 className="mt-2 text-3xl font-semibold leading-tight lg:text-4xl">Configura tu réplica en 3D</h2>
+        <p className="mt-3 max-w-md text-sm leading-6 text-zinc-300 lg:text-base">
+          Prueba miras, culatas y piezas internas. Compara cómo cambian el alcance y la precisión con los datos de la demo.
+        </p>
+        <span className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-md bg-ember-300 px-5 text-sm font-semibold text-zinc-950 transition group-hover:bg-ember-200">
+          Configurar mi réplica <ArrowUpRight size={18} aria-hidden="true" />
+        </span>
+        <p className="mt-3 text-sm text-zinc-300">Al terminar, pide cita por WhatsApp con O’Clock Airsoft.</p>
+      </div>
+    </a>
+  );
 }
 
 export function Storefront() {
@@ -73,6 +104,8 @@ export function Storefront() {
             <ShoppingBag className="size-4" aria-hidden="true" />
           </a>
         </div>
+
+        <AirsoftConfigurator />
 
         <div className="mt-6 flex flex-col-reverse gap-4 border-b border-zinc-200 pb-4 lg:flex-row lg:items-center lg:justify-between">
           <div role="group" aria-label="Categorías de productos" className="no-scrollbar flex gap-1 overflow-x-auto py-1">
