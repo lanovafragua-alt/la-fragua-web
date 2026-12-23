@@ -106,9 +106,9 @@ export function Storefront() {
         </div>
 
         <AirsoftConfigurator />
-        <Link href="/proyecto-camaleonico/" className="mt-4 flex items-center gap-3 rounded-lg bg-[#171a1a] px-4 py-2 text-bone hover:text-ember-300">
-          <Image src="/images/camaleon/v2.webp" alt="" width={80} height={80} />
-          <span className="font-semibold">Proyecto Camaleónico<span className="block text-sm font-normal text-ember-300">Explorar modelos 3D</span></span>
+        <Link href="/proyecto-camaleonico/" className="mt-4 flex items-center gap-3 rounded-lg bg-[#012b26] px-4 py-2 text-bone hover:text-[#d3f982]">
+          <Image src="/images/camaleon/v4.webp" alt="Camaleón 04" width={80} height={80} />
+          <span className="font-semibold">Proyecto Camaleónico<span className="block text-sm font-normal text-[#d3f982]">Explorar las cuatro versiones en 3D</span></span>
           <ArrowRight className="ml-auto shrink-0" aria-hidden="true" />
         </Link>
 

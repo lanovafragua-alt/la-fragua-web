@@ -20,6 +20,7 @@ export function AscuasGuide() {
     pathname === "/tienda" ||
     pathname === "/tienda/" ||
     pathname === "/mascaras" ||
+    pathname.startsWith("/proyecto-camaleonico") ||
     pathname.startsWith("/mascaras/")
   ) {
     return null;

@@ -12,7 +12,7 @@ import { maskPoster } from "@/lib/masks";
 import { siteUrl } from "@/lib/site";
 
 type ViewerAction = "in" | "out" | "reset" | "left" | "right" | "up" | "down";
-type ViewerProps = { name: string; slug: string; angle: number; collection?: "mascaras" | "camaleon" };
+type ViewerProps = { name: string; slug: string; angle: number; collection?: "mascaras" | "camaleon"; sharePath?: string };
 
 const buttons = [
   { action: "in", label: "Acercar", Icon: Plus },
@@ -45,7 +45,8 @@ function disposeModel(object: THREE.Object3D) {
   }
 }
 
-export function MaskViewer({ name, slug, angle, collection = "mascaras" }: ViewerProps) {
+export function MaskViewer({ name, slug, angle, collection = "mascaras", sharePath }: ViewerProps) {
+  const embedded = collection === "camaleon";
   const viewport = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const act = useRef<(action: ViewerAction) => void>(null);
@@ -60,7 +61,7 @@ export function MaskViewer({ name, slug, angle, collection = "mascaras" }: Viewe
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas: element, antialias: true, powerPreference: "low-power" });
+      renderer = new THREE.WebGLRenderer({ canvas: element, alpha: embedded, antialias: true, powerPreference: "low-power" });
     } catch {
       const frame = requestAnimationFrame(() => setState("error"));
       return () => cancelAnimationFrame(frame);
@@ -80,7 +81,7 @@ export function MaskViewer({ name, slug, angle, collection = "mascaras" }: Viewe
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    scene.background = new THREE.Color("#171a1a");
+    if (!embedded) scene.background = new THREE.Color("#171a1a");
     const room = new RoomEnvironment();
     const pmrem = new THREE.PMREMGenerator(renderer);
     const environment = pmrem.fromScene(room, 0.04);
@@ -97,6 +98,11 @@ export function MaskViewer({ name, slug, angle, collection = "mascaras" }: Viewe
     scene.add(key, fill);
 
     controls.enablePan = false;
+    if (embedded) {
+      // Keep wheel and vertical swipes available for the long project page.
+      element.style.touchAction = "pan-y pinch-zoom";
+      controls.enableZoom = false;
+    }
     controls.minPolarAngle = 0.12;
     controls.maxPolarAngle = Math.PI - 0.12;
     controls.enabled = false;
@@ -120,7 +126,7 @@ export function MaskViewer({ name, slug, angle, collection = "mascaras" }: Viewe
         const horizontal = Math.atan(Math.tan(vertical) * camera.aspect);
         const distance = camera.position.length();
         const zoom = fitDistance ? distance / fitDistance : 1;
-        fitDistance = radius / Math.sin(Math.min(vertical, horizontal)) * 1.06;
+        fitDistance = radius / Math.sin(Math.min(vertical, horizontal)) * (embedded ? 1.02 : 1.06);
         controls.minDistance = radius * 1.25;
         controls.maxDistance = fitDistance * 1.8;
         camera.near = radius * 0.01;
@@ -171,6 +177,21 @@ export function MaskViewer({ name, slug, angle, collection = "mascaras" }: Viewe
         model = imported;
         const bounds = new THREE.Box3().setFromObject(model);
         radius = bounds.getBoundingSphere(new THREE.Sphere()).radius;
+        if (embedded) {
+          // Use the actual silhouette rather than the empty corners of the box.
+          const center = bounds.getCenter(new THREE.Vector3());
+          const point = new THREE.Vector3();
+          let maxSquared = 0;
+          model.traverse((part) => {
+            if (!(part instanceof THREE.Mesh)) return;
+            const vertices = part.geometry.getAttribute("position");
+            for (let i = 0; i < vertices.count; i++) {
+              point.fromBufferAttribute(vertices, i).applyMatrix4(part.matrixWorld);
+              maxSquared = Math.max(maxSquared, point.distanceToSquared(center));
+            }
+          });
+          radius = Math.sqrt(maxSquared);
+        }
         if (!Number.isFinite(radius) || radius <= 0) throw new Error("Invalid model bounds");
         model.position.sub(bounds.getCenter(new THREE.Vector3()));
         scene.add(model);
@@ -194,11 +215,11 @@ export function MaskViewer({ name, slug, angle, collection = "mascaras" }: Viewe
       environment.dispose();
       renderer.dispose();
     };
-  }, [angle, attempt, slug, collection]);
+  }, [angle, attempt, slug, collection, embedded]);
 
   return (
     <div className="relative">
-      <div ref={viewport} className="relative mx-auto h-[clamp(290px,53svh,660px)] max-w-7xl" data-model-state={state}>
+      <div ref={viewport} className={embedded ? "relative mx-auto size-[var(--stage)]" : "relative mx-auto h-[clamp(290px,53svh,660px)] max-w-7xl"} data-model-state={state}>
         <canvas
           key={attempt}
           ref={canvas}
@@ -226,7 +247,7 @@ export function MaskViewer({ name, slug, angle, collection = "mascaras" }: Viewe
           <span role="status" className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#171a1a] px-3 py-1 text-sm text-zinc-200">Cargando modelo 3D…</span>
         )}
       </div>
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-2 px-5 pb-4 sm:px-8">
+      <div className={embedded ? "mx-auto flex flex-wrap items-center justify-center gap-2 pt-3" : "mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-2 px-5 pb-4 sm:px-8"}>
         {state === "error" && (
           <div role="status" className="mr-auto flex flex-wrap items-center gap-2 text-sm text-zinc-200">
             No se pudo abrir el modelo 3D.
@@ -242,7 +263,7 @@ export function MaskViewer({ name, slug, angle, collection = "mascaras" }: Viewe
           type="button"
           onClick={async () => {
             try {
-              await navigator.clipboard.writeText(new URL(window.location.pathname, siteUrl).href);
+              await navigator.clipboard.writeText(new URL(sharePath ?? window.location.pathname, siteUrl).href);
               setShare("copied");
             } catch {
               setShare("error");
@@ -253,8 +274,10 @@ export function MaskViewer({ name, slug, angle, collection = "mascaras" }: Viewe
           <Link2 size={17} aria-hidden="true" />
           Copiar enlace
         </button>
-        <span role="status" className="w-full text-right text-xs text-zinc-300 empty:hidden">
-          {share === "copied" ? "Enlace copiado" : share === "error" ? "No se pudo copiar. Usa la dirección de la página." : ""}
+        <span role="status" className={embedded ? "absolute top-full mt-1 text-xs empty:hidden" : "w-full text-right text-xs text-zinc-300 empty:hidden"}>
+          {share === "copied" ? "Enlace copiado" : share === "error" && sharePath
+            ? <a href={sharePath} className="underline">Abrir enlace del modelo</a>
+            : share === "error" ? "No se pudo copiar. Usa la dirección de la página." : ""}
         </span>
       </div>
     </div>
