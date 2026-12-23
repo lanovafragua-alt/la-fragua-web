@@ -12,7 +12,7 @@ import { maskPoster } from "@/lib/masks";
 import { siteUrl } from "@/lib/site";
 
 type ViewerAction = "in" | "out" | "reset" | "left" | "right" | "up" | "down";
-type ViewerProps = { name: string; slug: string; angle: number };
+type ViewerProps = { name: string; slug: string; angle: number; collection?: "mascaras" | "camaleon" };
 
 const buttons = [
   { action: "in", label: "Acercar", Icon: Plus },
@@ -45,7 +45,7 @@ function disposeModel(object: THREE.Object3D) {
   }
 }
 
-export function MaskViewer({ name, slug, angle }: ViewerProps) {
+export function MaskViewer({ name, slug, angle, collection = "mascaras" }: ViewerProps) {
   const viewport = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const act = useRef<(action: ViewerAction) => void>(null);
@@ -156,13 +156,14 @@ export function MaskViewer({ name, slug, angle }: ViewerProps) {
     const onContextLost = () => setState("error");
     element.addEventListener("webglcontextlost", onContextLost);
 
-    void fetch(`/models/mascaras/${slug}.glb`, { signal: request.signal })
+    const directory = `/models/${collection}/`;
+    void fetch(`${directory}${slug}.glb`, { signal: request.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Model download failed");
         return response.arrayBuffer();
       })
       .then(async (buffer) => {
-        const { scene: imported } = await loader.parseAsync(buffer, "/models/mascaras/");
+        const { scene: imported } = await loader.parseAsync(buffer, directory);
         if (request.signal.aborted) {
           disposeModel(imported);
           return;
@@ -193,7 +194,7 @@ export function MaskViewer({ name, slug, angle }: ViewerProps) {
       environment.dispose();
       renderer.dispose();
     };
-  }, [angle, attempt, slug]);
+  }, [angle, attempt, slug, collection]);
 
   return (
     <div className="relative">
@@ -214,7 +215,7 @@ export function MaskViewer({ name, slug, angle }: ViewerProps) {
         />
         {state !== "ready" && (
           <Image
-            src={maskPoster(slug)}
+            src={collection === "mascaras" ? maskPoster(slug) : `/images/${collection}/${slug}.webp`}
             alt={name}
             fill
             sizes="(max-width: 768px) 100vw, 650px"

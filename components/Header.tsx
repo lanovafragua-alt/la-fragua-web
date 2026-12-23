@@ -96,7 +96,7 @@ export function Header() {
               <Link
                 key={route.href}
                 href={route.href}
-                className={`rounded-full px-4 py-2 text-sm transition ${
+                className={`whitespace-nowrap rounded-full px-2 py-2 text-sm transition xl:px-4 ${
                   isLightPage
                     ? isActive
                       ? "bg-zinc-950/[0.07] text-zinc-950"

@@ -6,6 +6,7 @@ export const routes = [
   { href: "/ascuas", label: "Ascuas" },
   { href: "/focus-mode", label: "Chispa" },
   { href: "/curso", label: "Curso 3D" },
+  { href: "/proyecto-camaleonico", label: "Proyecto Camaleónico" },
 ] as const;
 
 export const stripePaymentLinks = {
