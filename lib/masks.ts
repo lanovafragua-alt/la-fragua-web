@@ -20,6 +20,7 @@ export const masks = [
   { slug: "oni-militar", name: "Máscara Oni militar negra con colmillos dorados", priceFrom: null, angle: 0 },
   { slug: "casco-guerrero-calavera", name: "Casco Guerrero Calavera", priceFrom: null, angle: -1.52 },
   { slug: "mecatron", name: "Mecatron · Casco estilo Megatron", priceFrom: null, angle: -1.48 },
+  { slug: "corso", name: "Máscara Corso", priceFrom: null, angle: -1.42 },
 ] as const;
 
 export type Mask = (typeof masks)[number];
