@@ -19,6 +19,7 @@ export const masks = [
   { slug: "ghost-call-of-duty-estilizada", name: "Máscara Ghost Call of Duty estilizada", priceFrom: null, angle: 0 },
   { slug: "oni-militar", name: "Máscara Oni militar negra con colmillos dorados", priceFrom: null, angle: 0 },
   { slug: "casco-guerrero-calavera", name: "Casco Guerrero Calavera", priceFrom: null, angle: -1.52 },
+  { slug: "becaton", name: "Becatón · Casco estilo Megatron", priceFrom: null, angle: -1.48 },
 ] as const;
 
 export type Mask = (typeof masks)[number];
