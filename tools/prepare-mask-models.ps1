@@ -28,7 +28,7 @@ $sources = [ordered]@{
     'ghost-call-of-duty-estilizada' = '875f8df0-0136-4be4-b8f3-067260c9fbae.glb'
     'oni-militar'   = 'sci-fi mask 3d model (2).glb'
     'casco-guerrero-calavera' = 'skull warrior helmet 3d model.glb'
-    'becaton' = 'robotic helmet 3d model.glb'
+    'mecatron' = 'robotic helmet 3d model.glb'
 }
 
 if (!$Slugs) { $Slugs = $sources.Keys }
@@ -40,7 +40,7 @@ foreach ($slug in $Slugs) {
     $tempModel = $null
     try {
         # These exports contain zero-length VEC3 tangents instead of VEC4.
-        if ($slug -in @('scorpion', 'hockey-viernes-13', 'ghost-call-of-duty-estilizada', 'oni-militar', 'casco-guerrero-calavera', 'becaton')) {
+        if ($slug -in @('scorpion', 'hockey-viernes-13', 'ghost-call-of-duty-estilizada', 'oni-militar', 'casco-guerrero-calavera', 'mecatron')) {
             $tempModel = Join-Path ([IO.Path]::GetTempPath()) "$slug-$([guid]::NewGuid()).glb"
             & npx.cmd --yes '@gltf-transform/cli@4.5.0' tangents $inputPath $tempModel --overwrite
             if ($LASTEXITCODE -ne 0) { throw "Could not rebuild tangents for $slug" }

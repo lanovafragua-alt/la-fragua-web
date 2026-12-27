@@ -4,3 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/mascaras/becaton/"
+  to = "/mascaras/mecatron/"
+  status = 301
