@@ -31,6 +31,7 @@ $sources = [ordered]@{
     'mecatron' = 'robotic helmet 3d model.glb'
     'corso' = 'Mascara Corso.glb'
     'army-of-two' = 'Mascara Army Of Two.glb'
+    'fenrir' = 'Mascara Fenrir.glb'
 }
 
 if (!$Slugs) { $Slugs = $sources.Keys }
@@ -38,7 +39,7 @@ foreach ($slug in $Slugs) {
     if (!$sources.Contains($slug)) { throw "Unknown mask: $slug" }
     $inputPath = Join-Path $SourceDirectory $sources[$slug]
     $outputPath = Join-Path $destination "$slug.glb"
-    $ratio = if ($slug -in @('calavera-plateada', 'espectro', 'hockey-viernes-13', 'ghost-call-of-duty-estilizada', 'corso')) { '0.03' } else { '0.075' }
+    $ratio = if ($slug -in @('calavera-plateada', 'espectro', 'hockey-viernes-13', 'ghost-call-of-duty-estilizada', 'corso', 'fenrir')) { '0.03' } else { '0.075' }
     $tempModel = $null
     try {
         # These exports contain zero-length VEC3 tangents instead of VEC4.
