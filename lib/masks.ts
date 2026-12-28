@@ -23,6 +23,7 @@ export const masks = [
   { slug: "corso", name: "Máscara Corso", priceFrom: null, angle: -1.42 },
   { slug: "army-of-two", name: "Máscara Army of Two", priceFrom: null, angle: 0 },
   { slug: "fenrir", name: "Máscara Fenrir", priceFrom: null, angle: 0 },
+  { slug: "ghost-blanca", name: "Máscara Ghost Blanca", priceFrom: null, angle: 0 },
 ] as const;
 
 export type Mask = (typeof masks)[number];

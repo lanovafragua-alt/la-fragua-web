@@ -32,6 +32,7 @@ $sources = [ordered]@{
     'corso' = 'Mascara Corso.glb'
     'army-of-two' = 'Mascara Army Of Two.glb'
     'fenrir' = 'Mascara Fenrir.glb'
+    'ghost-blanca' = 'Mascara Ghost Blanca .glb'
 }
 
 if (!$Slugs) { $Slugs = $sources.Keys }
