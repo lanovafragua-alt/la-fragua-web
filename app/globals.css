@@ -213,40 +213,54 @@ body:has(.storefront-page) {
     background-position: 90% 0, right top;
   }
   to {
-    scale: .955 1.14;
+    scale: .72 1.68;
     background-position: -30% 0, right top;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) and (animation-range: entry) {
+  @supports (animation-timeline: scroll(root block)) {
     .forge-surface::before,
     .forge-surface::after {
+      position: fixed;
       /* Overlay catches the orange strand without tinting the white relief. */
       background-image: linear-gradient(105deg, transparent 43%, #fff9 50%, transparent 57%),
         url("/brand/filamento.webp");
       background-size: 180% 100%, 100% 100%;
       background-blend-mode: overlay;
-      animation: filament-scroll linear both;
+      animation: filament-scroll auto cubic-bezier(.36,.08,.64,.92) 4 alternate both;
+      animation-timeline: scroll(root block);
     }
 
     .forge-surface::before {
+      top: 60px;
       transform-origin: top right;
-      animation-timeline: scroll(root block);
-      animation-range: 0px 190px;
     }
 
     .forge-viewer::before {
+      height: 130px;
       background-size: 180% 100%, 100% 250%;
-      animation-range: 0px 125px;
+      animation-iteration-count: 1;
     }
 
     .forge-surface::after {
       /* Keep the mirrored relief attached to the lower left as it scales. */
       transform-origin: bottom left;
       transform: translate(100%, -100%) rotate(180deg);
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 100%;
+      animation-direction: alternate-reverse;
+    }
+
+    .forge-dark:not(.forge-viewer)::before,
+    .forge-dark::after {
+      animation-iteration-count: 6;
+    }
+
+    .storefront-product-link {
+      background: rgb(255 255 255 / 82%);
+    }
+
+    .site-footer {
+      position: relative;
     }
   }
 }
