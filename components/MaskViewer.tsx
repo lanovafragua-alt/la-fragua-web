@@ -12,7 +12,7 @@ import { maskPoster } from "@/lib/masks";
 import { siteUrl } from "@/lib/site";
 
 type ViewerAction = "in" | "out" | "reset" | "left" | "right" | "up" | "down";
-type ViewerProps = { name: string; slug: string; angle: number; collection?: "mascaras" | "camaleon"; sharePath?: string };
+type ViewerProps = { name: string; slug: string; angle: number; collection?: "mascaras" | "camaleon"; sharePath?: string; embedded?: boolean };
 
 const buttons = [
   { action: "in", label: "Acercar", Icon: Plus },
@@ -45,8 +45,7 @@ function disposeModel(object: THREE.Object3D) {
   }
 }
 
-export function MaskViewer({ name, slug, angle, collection = "mascaras", sharePath }: ViewerProps) {
-  const embedded = collection === "camaleon";
+export function MaskViewer({ name, slug, angle, collection = "mascaras", sharePath, embedded = collection === "camaleon" }: ViewerProps) {
   const viewport = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const act = useRef<(action: ViewerAction) => void>(null);
