@@ -157,6 +157,61 @@ body:has(.storefront-page) {
   color: #09090b;
 }
 
+.storefront-page {
+  background-image:
+    linear-gradient(to bottom, transparent 250px, white 950px),
+    radial-gradient(#38200a15 .8px, transparent .9px),
+    linear-gradient(115deg, #fff 20%, #faf9f6 60%, #fff1e6);
+  background-size: auto, 17px 17px, auto;
+}
+
+.store-projects {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+.store-projects a {
+  display: grid;
+  grid-template-columns: 1fr 32% auto;
+  align-items: center;
+  padding: 0 3%;
+  min-height: 148px;
+  border-radius: 8px;
+  color: white;
+  overflow: hidden;
+}
+.project-jungle {
+  background: linear-gradient(90deg, #001f1ceb 0%, #002b26c9 32%, transparent 68%),
+    url("/images/camaleon/selva.webp") center 48% / cover #012b26;
+}
+.project-city {
+  background: linear-gradient(90deg, #100e10bf, transparent 75%),
+    url("/images/mascaras/juggernaut/ciudad.webp") center 53% / cover #161414;
+}
+.store-projects span { font-size: 1.8rem; font-weight: 750; line-height: 1.16; text-wrap: balance; }
+.store-projects small { display: block; margin-top: 8px; font-size: .96rem; font-weight: 500; line-height: 1.4; color: #d3f982; }
+.project-city small { color: #ffb09f; }
+.store-projects img {
+  width: 100%;
+  height: 136px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 6px #0009);
+}
+.project-jungle img { transform: scale(1.12); }
+.store-projects svg { width: 42px; height: 42px; padding: 9px; border-radius: 50%; background: #0008; border: 1px solid #ffffff85; }
+@media (prefers-reduced-motion: no-preference) {
+  .store-projects img, .store-projects svg { transition: scale .25s ease; }
+  .store-projects a:hover :is(img, svg) { scale: 1.06; }
+}
+@media (max-width: 700px) {
+  .store-projects a { min-height: 128px; grid-template-columns: 1fr 29% auto; padding: 12px; }
+  .store-projects span { font-size: 1.2rem; }
+  .store-projects small { font-size: .8rem; }
+  .store-projects svg { width: 26px; height: 26px; padding: 4px; }
+  .store-projects img { height: 96px; }
+  .project-city { background-image: linear-gradient(90deg, #100e10f2, #100e109c 55%, transparent), url("/images/mascaras/juggernaut/ciudad.webp"); }
+}
+
 body:has(.storefront-page) .site-footer {
   border-color: #e4e4e7;
   background: #fff;

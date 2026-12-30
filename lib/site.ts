@@ -7,6 +7,7 @@ export const routes = [
   { href: "/focus-mode", label: "Chispa" },
   { href: "/curso", label: "Curso 3D" },
   { href: "/proyecto-camaleonico", label: "Proyecto Camaleónico" },
+  { href: "/mascaras/juggernaut/", label: "Proyecto Juggernaut" },
 ] as const;
 
 export const stripePaymentLinks = {

@@ -40,7 +40,7 @@ function AirsoftConfigurator() {
       href="https://configurea.com/c/oclock-tr9382/configurador/rossi/"
       target="_blank"
       rel="noopener noreferrer"
-      className="group mt-6 grid scroll-mt-24 overflow-hidden rounded-lg bg-[#151517] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember-500 md:grid-cols-2 md:items-center"
+      className="group grid scroll-mt-24 overflow-hidden rounded-lg bg-[#151517] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember-500 md:grid-cols-2 md:items-center"
     >
       <div className="relative overflow-hidden md:order-last">
         <Image src="/images/rossi-sentinel.jpg" alt="Vista 3D de la Rossi Sentinel Beta 9" width={1240} height={680}
@@ -49,13 +49,13 @@ function AirsoftConfigurator() {
         <div aria-hidden="true" className="absolute inset-0 shadow-[inset_0_-28px_25px_-10px_#151517] md:shadow-[inset_32px_0_30px_-10px_#151517]" />
       </div>
       <div className="px-5 pb-6 md:py-7 md:pl-8 lg:pl-10">
-        <p className="text-sm font-semibold text-ember-300">O’Clock Airsoft · Rossi Sentinel Beta 9</p>
-        <h2 className="mt-2 text-3xl font-semibold leading-tight lg:text-4xl">Configura tu réplica en 3D</h2>
+        <p className="text-sm font-semibold text-ember-300">Configurador 3D · Rossi Sentinel Beta 9</p>
+        <h2 className="mt-2 text-3xl font-semibold leading-tight lg:text-4xl">Un vistazo a O’Clock Airsoft</h2>
         <p className="mt-3 max-w-md text-sm leading-6 text-zinc-300 lg:text-base">
-          Prueba miras, culatas y piezas internas. Compara cómo cambian el alcance y la precisión con los datos de la demo.
+          Explora la réplica en 3D, prueba distintas combinaciones y descubre cómo quedaría tu configuración.
         </p>
         <span className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-md bg-ember-300 px-5 text-sm font-semibold text-zinc-950 transition group-hover:bg-ember-200">
-          Configurar mi réplica <ArrowUpRight size={18} aria-hidden="true" />
+          Visitar el configurador <ArrowUpRight size={18} aria-hidden="true" />
         </span>
         <p className="mt-3 text-sm text-zinc-300">Al terminar, pide cita por WhatsApp con O’Clock Airsoft.</p>
       </div>
@@ -105,12 +105,18 @@ export function Storefront() {
           </a>
         </div>
 
-        <AirsoftConfigurator />
-        <Link href="/proyecto-camaleonico/" className="mt-4 flex items-center gap-3 rounded-lg bg-[#012b26] px-4 py-2 text-bone hover:text-[#d3f982]">
-          <Image src="/images/camaleon/v4.webp" alt="Camaleón 04" width={80} height={80} />
-          <span className="font-semibold">Proyecto Camaleónico<span className="block text-sm font-normal text-[#d3f982]">Explorar las cuatro versiones en 3D</span></span>
-          <ArrowRight className="ml-auto shrink-0" aria-hidden="true" />
-        </Link>
+        <nav className="store-projects" aria-label="Proyectos destacados">
+          <Link href="/proyecto-camaleonico/" className="project-jungle">
+            <span>Proyecto Camaleónico<small>Explora las cuatro versiones en 3D</small></span>
+            <Image src="/images/camaleon/v4.webp" alt="" width={180} height={180} priority />
+            <ArrowRight aria-hidden="true" />
+          </Link>
+          <Link href="/mascaras/juggernaut/" className="project-city">
+            <span>Proyecto Juggernaut<small>La máscara de Monger Squad</small></span>
+            <Image src="/images/mascaras/juggernaut/concepto.webp" alt="" width={154} height={180} priority />
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </nav>
 
         <div className="mt-6 flex flex-col-reverse gap-4 border-b border-zinc-200 pb-4 lg:flex-row lg:items-center lg:justify-between">
           <div role="group" aria-label="Categorías de productos" className="no-scrollbar flex gap-1 overflow-x-auto py-1">
@@ -180,7 +186,7 @@ export function Storefront() {
         )}
       </section>
 
-      <section className="border-y border-zinc-200 bg-zinc-50">
+      <section id="personalizado" className="scroll-mt-24 border-y border-zinc-200 bg-zinc-50">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-4 py-9 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>
             <h2 className="text-2xl font-semibold">¿Tienes una idea propia?</h2>
@@ -195,6 +201,9 @@ export function Storefront() {
         </div>
       </section>
 
+      <div className="mx-auto max-w-7xl px-4 pt-9 sm:px-6 lg:px-8">
+        <AirsoftConfigurator />
+      </div>
       <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-3 px-4 py-6 text-xs leading-5 text-zinc-600 sm:px-6 lg:px-8">
         <span className="flex items-center gap-2"><PackageCheck className="size-4 shrink-0" aria-hidden="true" />Diseño y fabricación en La Fragua</span>
         <span className="flex items-center gap-2"><Truck className="size-4 shrink-0" aria-hidden="true" />Condiciones de envío en cada producto</span>

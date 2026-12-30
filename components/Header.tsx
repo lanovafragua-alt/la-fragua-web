@@ -4,8 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { MaskMenu } from "@/components/MaskMenu";
-import { routes } from "@/lib/site";
+import { HeaderMenus } from "@/components/HeaderMenus";
 
 export function Header() {
   const pathname = usePathname();
@@ -51,7 +50,7 @@ export function Header() {
           : "border-white/10 bg-forge-950/86 text-bone"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-6 lg:px-8">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-1 px-2 py-2 sm:gap-3 sm:px-6 sm:py-3 lg:px-8">
         <Link
           href="/"
           className="group flex min-w-0 items-center gap-1.5 transition sm:gap-3"
@@ -71,7 +70,7 @@ export function Header() {
               className="size-full object-contain"
             />
           </span>
-          <span className="min-w-0 leading-none">
+          <span className="hidden min-w-0 leading-none min-[420px]:block">
             <span className="block truncate text-xs font-semibold uppercase sm:text-sm sm:tracking-[0.24em]">
               La Fragua
             </span>
@@ -85,37 +84,10 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Principal">
-          {routes.map((route) => {
-            const isActive =
-              route.href === "/"
-                ? normalizedPathname === "/"
-                : normalizedPathname.startsWith(route.href);
-
-            return (
-              <Link
-                key={route.href}
-                href={route.href}
-                className={`whitespace-nowrap rounded-full px-2 py-2 text-sm transition xl:px-4 ${
-                  isLightPage
-                    ? isActive
-                      ? "bg-zinc-950/[0.07] text-zinc-950"
-                      : "text-zinc-600 hover:bg-zinc-950/[0.06] hover:text-zinc-950"
-                    : isActive
-                      ? "bg-white/[0.08] text-bone"
-                      : "text-bone/68 hover:bg-white/[0.06] hover:text-bone"
-                }`}
-              >
-                {route.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <MaskMenu key={normalizedPathname} pathname={normalizedPathname} />
+        <HeaderMenus key={normalizedPathname} pathname={normalizedPathname} />
         <Link
           href={buyHref}
-          className={`shrink-0 rounded-full px-3 py-2 text-sm font-semibold transition sm:px-4 ${
+          className={`hidden shrink-0 rounded-full px-3 py-2 text-sm font-semibold transition sm:block sm:px-4 ${
             isLightPage
               ? "bg-zinc-950 text-white hover:bg-ember-500"
               : "bg-ember-500 text-white hover:bg-ember-300"

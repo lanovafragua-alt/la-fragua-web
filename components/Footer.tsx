@@ -35,7 +35,7 @@ export function Footer() {
         </div>
 
         <div className="grid gap-4 text-sm text-bone/62 sm:text-right">
-          <div className="flex flex-wrap gap-3 sm:justify-end">
+          <div id="contacto" className="flex flex-wrap gap-3 sm:justify-end">
             {routes.map((route) => (
               <Link
                 key={route.href}
