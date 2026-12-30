@@ -75,7 +75,7 @@ export default function AscuasPage() {
   return (
     <div
       id="top"
-      className="product-spark-field relative isolate overflow-hidden text-zinc-950"
+      className="forge-surface overflow-hidden bg-white text-zinc-950"
     >
       <ProductAnalytics product={ascuasProduct.name} />
       {product && <StructuredData data={productStructuredData(product)} />}

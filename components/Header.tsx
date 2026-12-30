@@ -43,10 +43,8 @@ export function Header() {
   return (
     <header
       className={`sticky top-0 z-50 border-b backdrop-blur-xl ${
-        isStorefront
+        isLightPage
           ? "border-zinc-200 bg-white/95 text-zinc-950"
-          : isLightPage
-          ? "border-zinc-950/10 bg-[#fffaf1]/88 text-zinc-950"
           : "border-white/10 bg-forge-950/86 text-bone"
       }`}
     >

@@ -19,12 +19,10 @@ export default function FocusModePage() {
   const product = productBySlug("chispa");
 
   return (
-    <div className="relative isolate overflow-hidden bg-[#090807] text-bone">
+    <div className="forge-surface forge-dark overflow-hidden bg-[#090807] text-bone">
       {product && <StructuredData data={productStructuredData(product)} />}
       <section className="relative min-h-[calc(100svh-73px)] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         <ProductAnalytics product="Proyecto Chispa" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_18%,rgba(214,166,74,0.12),transparent_28rem),radial-gradient(circle_at_14%_84%,rgba(240,93,35,0.1),transparent_24rem)]" />
-        <div className="pointer-events-none absolute inset-0 surface-noise opacity-55" />
 
         <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
           <div>

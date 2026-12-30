@@ -40,19 +40,21 @@ export default async function MaskPage({ params }: MaskPageProps) {
 
   return (
     <section className="scroll-mt-20 bg-[#171a1a] text-bone">
-      <div className="mx-auto max-w-7xl px-5 pt-3 sm:px-8 sm:pt-6">
-        <Link href={masksPath} className="inline-flex min-h-11 items-center gap-2 text-sm text-zinc-300 hover:text-white">
-          <ArrowLeft size={16} aria-hidden="true" /> Máscaras
-        </Link>
-        <div className="mt-1 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-          <h1 className="text-3xl font-semibold sm:text-5xl">{mask.name}</h1>
-          {mask.priceFrom === null ? (
-            <Link href={maskOrderHref(mask.slug)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-ember-300 hover:text-ember-200">
-              Consultar precio <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-          ) : (
-            <p className="whitespace-nowrap text-xl font-semibold text-ember-300 sm:text-2xl">Desde {mask.priceFrom} €</p>
-          )}
+      <div className="forge-surface forge-dark forge-viewer">
+        <div className="mx-auto max-w-7xl px-5 pt-3 sm:px-8 sm:pt-6">
+          <Link href={masksPath} className="inline-flex min-h-11 items-center gap-2 text-sm text-zinc-300 hover:text-white">
+            <ArrowLeft size={16} aria-hidden="true" /> Máscaras
+          </Link>
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+            <h1 className="text-3xl font-semibold sm:text-5xl">{mask.name}</h1>
+            {mask.priceFrom === null ? (
+              <Link href={maskOrderHref(mask.slug)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-ember-300 hover:text-ember-200">
+                Consultar precio <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            ) : (
+              <p className="whitespace-nowrap text-xl font-semibold text-ember-300 sm:text-2xl">Desde {mask.priceFrom} €</p>
+            )}
+          </div>
         </div>
       </div>
       <MaskViewer key={mask.slug} {...mask} />

@@ -38,7 +38,7 @@ const questions = [
 
 export default function MasksPage() {
   return (
-    <div className="scroll-mt-20 bg-graphite-950 text-bone">
+    <div className="forge-surface forge-dark scroll-mt-20 bg-graphite-950 text-bone">
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-8 lg:py-12">
         <div className="mb-7 flex flex-wrap items-center justify-between gap-5">
           <div>

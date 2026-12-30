@@ -82,7 +82,7 @@ export function Storefront() {
   const resultCount = products.length + matchingMasks.length;
 
   return (
-    <div className="storefront-page bg-white text-zinc-950">
+    <div className="storefront-page forge-surface bg-white text-zinc-950">
       <section id="productos" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-12 pt-6 sm:px-6 lg:px-8 lg:pt-9">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

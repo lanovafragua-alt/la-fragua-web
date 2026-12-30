@@ -57,7 +57,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const galleryItems = product.gallery ?? [];
 
   return (
-    <div className="product-spark-field relative isolate overflow-hidden text-zinc-950">
+    <div className="forge-surface overflow-hidden bg-white text-zinc-950">
       <StructuredData data={productStructuredData(product)} />
       <ProductAnalytics product={product.name} />
       <section className="relative mx-auto grid max-w-7xl gap-8 px-4 pb-10 pt-5 sm:px-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(360px,0.72fr)] lg:gap-10 lg:px-8 lg:pb-16 lg:pt-8">
