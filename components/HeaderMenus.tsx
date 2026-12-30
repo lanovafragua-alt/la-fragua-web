@@ -1,13 +1,20 @@
 "use client";
 
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { maskHref, masks, masksPath } from "@/lib/masks";
+import { maskHref, maskPoster, masks, masksPath } from "@/lib/masks";
 import { routes } from "@/lib/site";
 
 const orders = { href: `${masksPath}#encargos`, label: "Encargos a medida" };
-const menus = [
+type Menu = {
+  id: string;
+  title: string;
+  links: { href: string; label: string; image?: string }[];
+};
+
+const menus: Menu[] = [
   {
     id: "sections", title: "Secciones",
     links: [
@@ -23,9 +30,9 @@ const menus = [
     links: [
       { href: masksPath, label: "Ver todas las máscaras" },
       orders,
-      { href: "/proyecto-camaleonico/", label: "Camaleón" },
-      { href: maskHref("juggernaut"), label: "Juggernaut" },
-      ...masks.map(({ slug, name }) => ({ href: maskHref(slug), label: name })),
+      { href: "/proyecto-camaleonico/", label: "Camaleón", image: "/images/camaleon/v4.webp" },
+      { href: maskHref("juggernaut"), label: "Juggernaut", image: "/images/mascaras/juggernaut/concepto.webp" },
+      ...masks.map(({ slug, name }) => ({ href: maskHref(slug), label: name, image: maskPoster(slug) })),
     ],
   },
   {
@@ -45,7 +52,7 @@ export function HeaderMenus({ pathname }: { pathname: string }) {
   );
 }
 
-function Dropdown({ pathname, id, title, links }: typeof menus[number] & { pathname: string }) {
+function Dropdown({ pathname, id, title, links }: Menu & { pathname: string }) {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -91,9 +98,9 @@ function Dropdown({ pathname, id, title, links }: typeof menus[number] & { pathn
       <div
         id={id + "-nav"}
         hidden={!open}
-        className={`absolute inset-x-3 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-lg border border-zinc-200 bg-white p-1 text-zinc-950 shadow-lg sm:inset-x-auto sm:mt-2 sm:w-72 ${id === "sections" ? "sm:left-0" : "sm:right-0"}`}
+        className={`absolute inset-x-3 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-lg border border-zinc-200 bg-white p-1 text-zinc-950 shadow-lg sm:inset-x-auto sm:mt-2 ${id === "mask" ? "sm:w-96" : "sm:w-72"} ${id === "sections" ? "sm:left-0" : "sm:right-0"}`}
       >
-        {links.map(({ href, label }) => {
+        {links.map(({ href, label, image }) => {
           const active = pathname === (href.replace(/\/$/, "") || "/");
           return (
             <Link
@@ -110,7 +117,12 @@ function Dropdown({ pathname, id, title, links }: typeof menus[number] & { pathn
                 active ? "bg-zinc-100 font-semibold" : "hover:bg-zinc-100"
               }`}
             >
-              {label}<ArrowUpRight size={14} aria-hidden="true" />
+              {image && (
+                <Image src={image} alt="" width={52} height={52} loading="lazy"
+                  className={`mr-1 size-[52px] shrink-0 rounded-md bg-[#171a1a] object-contain ${href === maskHref("juggernaut") ? "p-1" : ""}`} />
+              )}
+              <span className="flex-1">{label}</span>
+              <ArrowUpRight size={14} className="shrink-0" aria-hidden="true" />
             </Link>
           );
         })}
